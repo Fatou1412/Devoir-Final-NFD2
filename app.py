@@ -7,16 +7,13 @@ import dash
 import dash_bootstrap_components as dbc
 from dash import dcc, html, Input, Output
 
-# ── Import des layouts ─────────────────────────────────────────────────────────
 from pages.page1 import layout as layout_page1
 from pages.page2 import layout as layout_page2
 from pages.page3 import layout as layout_page3
 
-# ── Import des callbacks ───────────────────────────────────────────────────────
 from pages.page1_cb import register_callbacks as register_cb_p1
 from pages.page2_cb import register_callbacks as register_cb_p2
 
-# ── Initialisation de l'application ───────────────────────────────────────────
 app = dash.Dash(
     __name__,
     external_stylesheets=[
@@ -28,11 +25,10 @@ app = dash.Dash(
     meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
 )
 
-# ── Enregistrement des callbacks ───────────────────────────────────────────────
+
 register_cb_p1(app)
 register_cb_p2(app)
 
-# ── Layout principal : barre de navigation + contenu dynamique ────────────────
 app.layout = html.Div(
     [
         # Barre de navigation
